@@ -45,6 +45,20 @@ const comfortaa = Comfortaa({
   display: 'swap',
 });
 
+const themeScript = `
+  try {
+    const theme = localStorage.getItem('bumply-theme');
+
+    if (theme === 'pink' || theme === 'blue' || theme === 'light') {
+      document.documentElement.dataset.theme = theme;
+    } else {
+      document.documentElement.dataset.theme = 'pink';
+    }
+  } catch {
+    document.documentElement.dataset.theme = 'pink';
+  }
+`;
+
 export const metadata: Metadata = {
   title: 'Лелека',
   description: 'Лелека — щоденний помічник для майбутніх мам',
@@ -56,7 +70,18 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: Readonly<RootLayoutProps>) {
   return (
-    <html lang="uk" className={`${lato.variable} ${comfortaa.variable}`}>
+    <html
+      lang="uk"
+      className={`${lato.variable} ${comfortaa.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          id="theme-init"
+          dangerouslySetInnerHTML={{ __html: themeScript }}
+        />
+      </head>
+
       <body>
         <TanStackProvider>
           <AuthProvider>
