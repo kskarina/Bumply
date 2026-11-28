@@ -3,21 +3,21 @@
 import Loading from '@/app/loading';
 import { fetchWeekBaby, fetchWeekMom } from '@/lib/api/clientApi';
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import BabyDetails from '../BabyDetails/BabyDetails';
 import MomDetails from '../MomDetails/MomDetails';
 import css from './JourneyDetails.module.css';
 import toast from 'react-hot-toast';
 import { getErrorMessage } from '@/lib/api/getErrorMessage';
+import { useJourneyStore } from '@/lib/store/journeyStore';
 
 interface JourneyDetailsProps {
   weekNumber: number;
 }
 
-type Person = 'baby' | 'mom';
-
 export default function JourneyDetails({ weekNumber }: JourneyDetailsProps) {
-  const [person, setPerson] = useState<Person>('baby');
+  const person = useJourneyStore(s => s.person);
+  const setPerson = useJourneyStore(s => s.setPerson);
   const isBaby = person === 'baby';
   const isMom = person === 'mom';
 

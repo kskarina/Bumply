@@ -1,5 +1,6 @@
 .weekList {
-  margin: 24px -20px 32px;
+  margin: 24px -20px 12px;
+  padding-bottom: 20px;
 }
 
 .weekList :global(.swiper-slide) {
@@ -52,9 +53,20 @@
   letter-spacing: 0.01em;
 }
 
+.weekList :global(.swiper-scrollbar) {
+  height: 6px;
+  border-radius: 4px;
+  background-color: var(--opacity-neutral-darkest-20);
+}
+
+.weekList :global(.swiper-scrollbar-drag) {
+  border-radius: 4px;
+  background-color: var(--color-scheme-accent);
+}
+
 @media screen and (min-width: 768px) {
   .weekList {
-    margin: 24px -32px 32px;
+    margin: 24px -32px 12px;
   }
 }
 
