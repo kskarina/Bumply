@@ -3,8 +3,10 @@
 import Link from 'next/link';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
+import 'swiper/css/scrollbar';
 import css from './WeekSelector.module.css';
 import { useAuthStore } from '@/lib/store/authStore';
+import { FreeMode, Mousewheel, Scrollbar } from 'swiper/modules';
 
 interface WeekSelectorProps {
   weekNumber: number;
@@ -45,6 +47,17 @@ export default function WeekSelector({ weekNumber }: WeekSelectorProps) {
   }
   return (
     <Swiper
+      modules={[Mousewheel, Scrollbar, FreeMode]}
+      freeMode={{
+        enabled: true,
+        momentum: true,
+        momentumRatio: 1.5,
+      }}
+      mousewheel={{
+        sensitivity: 3,
+        releaseOnEdges: true,
+      }}
+      scrollbar={{ draggable: true, hide: true }}
       slidesPerView="auto"
       spaceBetween={16}
       initialSlide={weekNumber - 1}
