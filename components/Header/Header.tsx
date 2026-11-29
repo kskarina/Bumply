@@ -2,8 +2,12 @@ import Logo from '@/components/Logo/Logo';
 import Icon from '@/components/Icon/Icon';
 import css from './Header.module.css';
 
+interface HeaderProps {
+  onOpenMenu: () => void;
+}
+
 // Показується тільки на мобілці та планшеті, на десктопі хедера немає
-export default function Header({ onOpenMenu }: { onOpenMenu: () => void }) {
+export default function Header({ onOpenMenu }: HeaderProps) {
   return (
     <header className={css.header}>
       <Logo />

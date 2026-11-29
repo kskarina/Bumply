@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
 import { parseSetCookie } from 'cookie';
 import { checkSession } from './lib/api/serverApi';
 
@@ -7,8 +8,10 @@ const publicRoutes = ['/auth'];
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const accessToken = request.cookies.get('accessToken')?.value;
-  const refreshToken = request.cookies.get('refreshToken')?.value;
+  const cookieStore = await cookies();
+
+  const accessToken = cookieStore.get('accessToken')?.value;
+  const refreshToken = cookieStore.get('refreshToken')?.value;
 
   const isPublicRoute = publicRoutes.some(route => pathname.startsWith(route));
   const isPrivateRoute = privateRoutes.some(route =>
@@ -20,23 +23,39 @@ export async function middleware(request: NextRequest) {
       let setCookie: string[] | undefined;
 
       try {
-        const apiRes = await checkSession();
-        setCookie = apiRes.headers['set-cookie'];
+        const data = await checkSession();
+        setCookie = data.headers['set-cookie'];
       } catch {}
 
       if (setCookie) {
-        const response = isPublicRoute
-          ? NextResponse.redirect(new URL('/', request.url))
-          : NextResponse.next();
+        const cookieArray = Array.isArray(setCookie) ? setCookie : [setCookie];
 
-        for (const cookieStr of setCookie) {
+        for (const cookieStr of cookieArray) {
+          // domain бекенду не підходить для нашого сайту, тому його не беремо
           // eslint-disable-next-line @typescript-eslint/no-unused-vars
           const { name, value, domain, ...options } = parseSetCookie(cookieStr);
+
           if (value) {
-            response.cookies.set(name, value, options);
+            cookieStore.set(name, value, options);
           }
         }
-        return response;
+
+        // нові токени передаємо далі в хедерах, щоб сторінка вже бачила їх
+        if (isPublicRoute) {
+          return NextResponse.redirect(new URL('/', request.url), {
+            headers: {
+              Cookie: cookieStore.toString(),
+            },
+          });
+        }
+
+        if (isPrivateRoute) {
+          return NextResponse.next({
+            headers: {
+              Cookie: cookieStore.toString(),
+            },
+          });
+        }
       }
     }
 

@@ -10,8 +10,12 @@ import css from './AppShell.module.css';
 // сторінки без меню і хлібних крихт: вхід, реєстрація, онбординг
 const pagesWithoutLayout = ['/auth', '/profile/edit'];
 
+interface AppShellProps {
+  children: React.ReactNode;
+}
+
 // Загальний макет сторінок: Header (телефон), SideBar, Breadcrumbs і контент
-export default function AppShell({ children }: { children: React.ReactNode }) {
+export default function AppShell({ children }: AppShellProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
 
