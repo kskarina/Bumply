@@ -10,7 +10,6 @@ export type IconName =
   | 'edit-square'
   | 'fitness-center'
   | 'fork-spoon'
-  | 'google'
   | 'keyboard-arrow-down'
   | 'keyboard-arrow-up'
   | 'logout'
