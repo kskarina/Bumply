@@ -21,20 +21,6 @@
   color: var(--color-scheme-text);
 }
 
-/* .btn {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border: none;
-  font-weight: 500;
-  font-size: 16px;
-  padding: 0;
-
-  line-height: 1.6;
-  background-color: transparent;
-  cursor: pointer;
-} */
-
 .btn {
   display: flex;
   align-items: center;
