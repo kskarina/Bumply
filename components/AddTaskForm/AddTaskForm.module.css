@@ -67,16 +67,20 @@
   font-weight: 500;
   line-height: 1.6;
   color: var(--color-text);
-  transition: background-color var(--transition);
+  transition:
+    background-color var(--transition),
+    border-color var(--transition);
 }
 
 .submitBtn:hover:not(:disabled),
 .submitBtn:focus-visible {
-  background-color: var(--color-scheme-foreground);
+  border-bottom-color: var(--color-scheme-border);
+  background-color: var(--color-white);
 }
 
 .submitBtn:active:not(:disabled) {
-  background-color: var(--color-scheme-accent);
+  border-bottom-color: var(--color-scheme-border);
+  background-color: var(--color-neutral-light);
 }
 
 .submitBtn:disabled {
