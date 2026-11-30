@@ -77,6 +77,11 @@
   height: 24px;
 }
 
+.iconButton:hover,
+.iconButton:focus-visible {
+  background-color: var(--color-surface-alt);
+}
+
 .content {
   display: flex;
   flex-direction: column;

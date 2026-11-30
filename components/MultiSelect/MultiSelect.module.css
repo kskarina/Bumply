@@ -17,9 +17,11 @@
   gap: 8px;
 
   background-color: var(--color-neutral-lightest);
-  border: 1px solid transparent;
+  border: 2px solid transparent;
   border-radius: 12px;
   box-shadow: none;
+
+  transition: border-color var(--transition);
 
   cursor: pointer;
 }
@@ -29,7 +31,7 @@
 }
 
 .select :global(.multi-select__control--is-focused) {
-  border-color: var(--color-border);
+  border-color: var(--color-scheme-accent);
   box-shadow: none;
 }
 
@@ -40,6 +42,13 @@
   border-color: var(--color-border);
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
+}
+
+.select
+  :global(
+    .multi-select__control--menu-is-open.multi-select__control--is-focused
+  ) {
+  border-color: var(--color-scheme-accent);
 }
 
 /* Контейнер вибраних значень */
@@ -149,6 +158,7 @@
 
   background-color: var(--color-neutral-lightest);
   border: 1px solid var(--color-border);
+  border-top: none;
   border-radius: 0 0 12px 12px;
 
   margin: 0;
@@ -275,5 +285,6 @@
 .select.invalid :global(.multi-select__control),
 .select.invalid :global(.multi-select__control:hover),
 .select.invalid :global(.multi-select__control--is-focused) {
+  border-width: 1px;
   border-color: var(--color-error);
 }
