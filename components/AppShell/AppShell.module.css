@@ -1,6 +1,8 @@
-/* макет розрахований на 1440px — на ширших екранах тримаємо сайт по центру */
+/* адаптивний контейнер за макетом: 375 / 768 / 1440, завжди по центру,
+   щоб на проміжних і широких екранах сторінка не розтягувалась */
 .shell {
-  max-width: 1440px;
+  width: 375px;
+  max-width: 100%;
   min-height: 100vh;
   margin: 0 auto;
 }
@@ -14,6 +16,10 @@
 }
 
 @media (min-width: 768px) {
+  .shell {
+    width: 768px;
+  }
+
   .main {
     padding: 16px 32px 32px;
   }
@@ -23,6 +29,7 @@
 @media (min-width: 1440px) {
   .shell {
     display: flex;
+    width: 1440px;
   }
 
   .content {
