@@ -31,8 +31,16 @@
   height: 32px;
   padding: 0;
   border: none;
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--color-text);
+  transition: background-color var(--transition);
+}
+
+/* як в інших кнопок з іконкою — підсвітка кружечком */
+.closeBtn:hover,
+.closeBtn:focus-visible {
+  background-color: var(--color-surface-alt);
 }
 
 @media (min-width: 768px) {

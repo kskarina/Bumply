@@ -33,12 +33,22 @@
   padding: 16px 24px;
 }
 
+/* padding дає місце для кружечка, від'ємний margin лишає іконку на місці */
 .closeBtn {
   display: flex;
-  padding: 0;
+  margin: -8px;
+  padding: 8px;
   border: none;
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--color-text);
+  transition: background-color var(--transition);
+}
+
+/* як в інших кнопок з іконкою — підсвітка кружечком */
+.closeBtn:hover,
+.closeBtn:focus-visible {
+  background-color: var(--color-surface-alt);
 }
 
 .nav {

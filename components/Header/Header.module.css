@@ -7,12 +7,22 @@
   background-color: var(--color-bg);
 }
 
+/* padding дає місце для кружечка, від'ємний margin лишає іконку на місці */
 .burger {
   display: flex;
-  padding: 0;
+  margin: -8px;
+  padding: 8px;
   border: none;
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--color-text);
+  transition: background-color var(--transition);
+}
+
+/* як в інших кнопок з іконкою — підсвітка кружечком */
+.burger:hover,
+.burger:focus-visible {
+  background-color: var(--color-surface-alt);
 }
 
 /* за ТЗ хедер є тільки на телефоні й планшеті, на десктопі його немає */

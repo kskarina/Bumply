@@ -49,8 +49,16 @@
   height: 40px;
   padding: 8px;
   border: none;
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--color-text);
+  transition: background-color var(--transition);
+}
+
+/* як в інших кнопок з іконкою — підсвітка кружечком */
+.logoutBtn:hover,
+.logoutBtn:focus-visible {
+  background-color: var(--color-surface-alt);
 }
 
 @media (min-width: 1440px) {
