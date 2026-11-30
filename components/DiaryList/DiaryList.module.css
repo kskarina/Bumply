@@ -21,7 +21,7 @@
   color: var(--color-scheme-text);
 }
 
-.btn {
+/* .btn {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -33,11 +33,31 @@
   line-height: 1.6;
   background-color: transparent;
   cursor: pointer;
+} */
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  font-weight: 500;
+  font-size: 16px;
+
+  height: 40px;
+  padding: 8px 8px 8px 10px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+
+  background-color: transparent;
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
 }
 
 .btn:hover,
 .btn:focus-visible {
-  box-shadow: 0 1px 0 var(--color-scheme-text);
+  background-color: var(--color-surface-alt);
 }
 
 .list {
