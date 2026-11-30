@@ -161,7 +161,9 @@
   line-height: 1.6;
   color: var(--color-scheme-text);
   cursor: pointer;
-  transition: background-color var(--transition);
+  transition:
+    background-color var(--transition),
+    border-bottom-color var(--transition);
 }
 
 .cancelButton {
@@ -175,19 +177,20 @@
 }
 
 .cancelButton:hover:not(:disabled) {
-  background-color: var(--opacity-neutral-darkest-10);
-}
-
-.saveButton:hover:not(:disabled) {
   background-color: var(--color-scheme-foreground);
 }
 
+.saveButton:hover:not(:disabled) {
+  background-color: var(--color-white);
+  border-bottom-color: var(--color-scheme-border);
+}
+
 .cancelButton:active:not(:disabled) {
-  background-color: var(--color-neutral-light);
+  background-color: var(--color-scheme-accent);
 }
 
 .saveButton:active:not(:disabled) {
-  background-color: var(--color-scheme-accent);
+  background-color: var(--color-neutral-light);
 }
 
 .cancelButton:focus-visible,
