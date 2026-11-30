@@ -51,7 +51,8 @@ export default function DiaryList({
       <div className={css.header}>
         <h2 className={css.headerTitle}>Ваші записи</h2>{' '}
         <button className={css.btn} onClick={() => setIsModalOpen(true)}>
-          Новий запис <Icon name="add-circle" />
+          Новий запис
+          <Icon name="add-circle" />
         </button>
       </div>
       {isLoading ? (

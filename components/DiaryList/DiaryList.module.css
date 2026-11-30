@@ -24,13 +24,26 @@
 .btn {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  border: none;
+
   font-weight: 500;
   font-size: 16px;
 
-  line-height: 1.6;
+  height: 40px;
+  padding: 8px 8px 8px 10px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+
   background-color: transparent;
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background-color: var(--color-surface-alt);
 }
 
 .list {
