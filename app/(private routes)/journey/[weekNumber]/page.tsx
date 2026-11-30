@@ -4,11 +4,13 @@ import WeekSelector from '@/components/WeekSelector/WeekSelector';
 
 import { Metadata } from 'next';
 
-type Props = {
+interface JourneyPageProps {
   params: Promise<{ weekNumber: string }>;
-};
+}
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: JourneyPageProps): Promise<Metadata> {
   const { weekNumber } = await params;
   return {
     title: `Подорож - ${weekNumber} тиждень - Лелека`,
@@ -38,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-const JourneyPage = async ({ params }: Props) => {
+const JourneyPage = async ({ params }: JourneyPageProps) => {
   const { weekNumber } = await params;
 
   return (

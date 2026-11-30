@@ -10,7 +10,7 @@ import { fetchDiaryNotes } from '@/lib/api/clientApi';
 import { useEffect } from 'react';
 import { getErrorMessage } from '@/lib/api/getErrorMessage';
 import toast from 'react-hot-toast';
-import { DIARY_NOTES_PER_PAGE } from './DiaryContent';
+import { DIARY_NOTES_PER_PAGE } from '@/lib/constants';
 
 export default function DiaryContentClient() {
   const { entryId } = useParams<{ entryId: string }>();

@@ -6,11 +6,11 @@ import RegistrationForm from '@/components/RegistrationForm/RegistrationForm';
 
 import css from './AuthPage.module.css';
 
-type Props = {
+interface AuthPageProps {
   params: Promise<{ authType: string }>;
-};
+}
 
-const AuthPage = async ({ params }: Props) => {
+const AuthPage = async ({ params }: AuthPageProps) => {
   const { authType } = await params;
 
   if (authType !== 'login' && authType !== 'register') {
