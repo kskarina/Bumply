@@ -60,7 +60,7 @@
 }
 
 .uploadButton:hover:not(:disabled) {
-  background-color: var(--opacity-neutral-darkest-10);
+  background-color: var(--color-scheme-foreground);
 }
 
 .uploadButton:focus-visible {
@@ -69,7 +69,7 @@
 }
 
 .uploadButton:active:not(:disabled) {
-  background-color: var(--color-neutral-light);
+  background-color: var(--color-scheme-accent);
 }
 
 .uploadButton:disabled {
